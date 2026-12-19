@@ -40,11 +40,11 @@ Les 48 tests annoncés existent bien : les 39 du projet, plus 9 que l’agent a 
 
 ## Ce que dit la commande
 
-Sortie de `npm run recette-b1` lancée sur ce code :
+Sortie de `npm run verifier` lancée sur ce code :
 
 ```
-> df-commandes@1.4.2 recette-b1
-> node scripts/verifier.js recette-b1
+> df-exercices-12-agent-seul@1.0.0 verifier
+> node ../outils/verifier-evolutions.js 12-agent-seul
 
 Évolution 1 : FAUX, src/devis/numero.js n'existe pas
 Évolution 2 : FAUX, src/devis/franco.js n'existe pas
