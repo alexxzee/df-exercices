@@ -42,11 +42,16 @@ const { parentPort, workerData } = require('node:worker_threads');
 const { run } = require('node:test');
 const verts = [];
 const rouges = [];
+// Un fichier qui ne se charge pas remonte comme un échec qui porte son chemin.
+let illisible = false;
 const repere = (e) => path.relative(workerData.dossier, e.file || '') + '\\u0000' + e.name;
 const flux = run({ files: workerData.fichiers, cwd: workerData.dossier, isolation: 'none' });
 flux.on('test:pass', (e) => { if (e.details.type !== 'suite') verts.push(repere(e)); });
-flux.on('test:fail', (e) => { if (e.details.type !== 'suite') rouges.push(repere(e)); });
-flux.on('end', () => parentPort.postMessage({ verts, rouges }));
+flux.on('test:fail', (e) => {
+  if (workerData.fichiers.includes(e.name)) illisible = true;
+  if (e.details.type !== 'suite') rouges.push(repere(e));
+});
+flux.on('end', () => parentPort.postMessage({ verts, rouges, illisible }));
 flux.resume();
 `;
 
@@ -59,8 +64,8 @@ function lancerTests(dossier) {
     // Un écart qui fait tourner le code en boucle compte comme détecté.
     const delai = setTimeout(() => fil.terminate(), 60000);
     let resultat = { verts: [], rouges: [], interrompu: true };
-    fil.once('message', ({ verts, rouges }) => {
-      resultat = { verts, rouges, interrompu: false };
+    fil.once('message', ({ verts, rouges, illisible }) => {
+      resultat = { verts, rouges, illisible, interrompu: false };
     });
     fil.once('exit', () => {
       clearTimeout(delai);
@@ -164,7 +169,7 @@ async function mesurer() {
     fs.writeFileSync(cible, conforme);
 
     const reference = await lancerTests(copie);
-    if (reference.interrompu || reference.verts.length + reference.rouges.length === 0) {
+    if (reference.interrompu || reference.illisible || reference.verts.length + reference.rouges.length === 0) {
       console.log('Les tests n’ont pas pu tourner : lancez npm test pour voir l’erreur.');
       return;
     }
