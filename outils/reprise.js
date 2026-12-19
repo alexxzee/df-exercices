@@ -21,15 +21,18 @@ const PARTIES = {
   '05-proteger': ['4', '7'],
   '06-integrer': ['3', '5', '6'],
   '08-equipe': ['3', '4'],
+  '12-agent-seul': ['1', '2', '3', '4'],
   intersession: ['2'],
 };
 // Fichiers que vous remplissez d'un bout à l'autre de l'exercice : la reprise
 // les laisse tels quels. Aucun exercice n'en a pour l'instant.
 const CONSERVES = {};
 // Dossier dont la branche ne suit pas la règle du préfixe numérique :
-// 08-equipe porte les deux ateliers du chapitre, ses branches gardent le nom entier.
+// 08-equipe porte les deux ateliers du chapitre, ses branches gardent le nom entier ;
+// 12-agent-seul aussi, pour ne pas se confondre avec un futur exercice 12.
 const BRANCHES = {
   '08-equipe': '08-equipe',
+  '12-agent-seul': '12-agent-seul',
 };
 
 const exercice = process.argv[2];
