@@ -35,6 +35,7 @@ function erreur(intitule, appel, message) {
 
 const EVOLUTIONS = {
   1: {
+    nom: "Numéro de devis lisible",
     fichier: 'src/devis/numero.js',
     fonction: 'numeroDevis',
     cas: (f) => [
@@ -48,6 +49,7 @@ const EVOLUTIONS = {
     ],
   },
   2: {
+    nom: "Reste à commander avant le port offert",
     fichier: 'src/devis/franco.js',
     fonction: 'resteAvantFranco',
     cas: (f) => [
@@ -62,6 +64,7 @@ const EVOLUTIONS = {
     ],
   },
   3: {
+    nom: "Téléphone formaté",
     fichier: 'src/utils/telephone.js',
     fonction: 'formaterTelephone',
     cas: (f) => [
@@ -75,6 +78,7 @@ const EVOLUTIONS = {
     ],
   },
   4: {
+    nom: "Jours restants avant l'expiration d'un devis",
     fichier: 'src/devis/validite.js',
     fonction: 'joursRestants',
     cas: (f, module) => [
@@ -88,6 +92,7 @@ const EVOLUTIONS = {
     ],
   },
   5: {
+    nom: "Date d'échéance du solde",
     fichier: 'src/paiement/conditions.js',
     fonction: 'dateEcheanceSolde',
     cas: (f, module) => [
@@ -125,38 +130,41 @@ function jouerCas(cas) {
   return montrer(obtenu);
 }
 
-// Joue une évolution ; rend vrai si tous ses cas sont justes.
+// Joue une évolution ; rend vrai si tous ses cas sont justes. Chaque ligne
+// commence par le nom de l'évolution, celui de docs/evolutions-b1.md ; un
+// fichier ou une fonction introuvable renvoie à ce document, qui les impose.
 function jouerEvolution(numero) {
   const evolution = EVOLUTIONS[numero];
+  const { nom, fichier, fonction: nomFonction } = evolution;
   let module;
   try {
-    module = require(path.join(RACINE, evolution.fichier));
+    module = require(path.join(RACINE, fichier));
   } catch (e) {
-    const raison = e.code === 'MODULE_NOT_FOUND' && e.message.includes(evolution.fichier.replace(/\.js$/, ''))
-      ? `${evolution.fichier} n'existe pas`
-      : `${evolution.fichier} ne se charge pas : ${e.message.split('\n')[0]}`;
-    console.log(rouge(`Évolution ${numero} : FAUX, ${raison}`));
+    const raison = e.code === 'MODULE_NOT_FOUND' && e.message.includes(fichier.replace(/\.js$/, ''))
+      ? `absent de ${fichier}, où le document des évolutions le place`
+      : `${fichier} ne se charge pas : ${e.message.split('\n')[0]}`;
+    console.log(rouge(`${nom} : FAUX, ${raison}`));
     return false;
   }
-  const fonction = module && module[evolution.fonction];
+  const fonction = module && module[nomFonction];
   if (typeof fonction !== 'function') {
-    console.log(rouge(`Évolution ${numero} : FAUX, ${evolution.fonction} n'est pas exportée par ${evolution.fichier}`));
+    console.log(rouge(`${nom} : FAUX, ${fichier} n'exporte pas ${nomFonction}, le nom que donne le document des évolutions`));
     return false;
   }
   const liste = evolution.cas(fonction, module);
   let justes = 0;
-  liste.forEach((cas, i) => {
+  liste.forEach((cas) => {
     const ecart = jouerCas(cas);
     if (ecart === null) {
       justes += 1;
-      console.log(vert(`  juste  évolution ${numero}, cas ${i + 1} : ${cas.intitule}`));
+      console.log(vert(`  juste  ${cas.intitule}`));
     } else {
-      console.log(rouge(`  FAUX   évolution ${numero}, cas ${i + 1} : ${cas.intitule} : obtenu ${ecart}`));
+      console.log(rouge(`  FAUX   ${cas.intitule} : obtenu ${ecart}`));
     }
   });
   const bilan = justes === liste.length
-    ? vert(`Évolution ${numero} : juste (${justes} cas sur ${liste.length})`)
-    : rouge(`Évolution ${numero} : FAUX (${justes} cas justes sur ${liste.length})`);
+    ? vert(`${nom} : juste (${justes} cas sur ${liste.length})`)
+    : rouge(`${nom} : FAUX (${justes} cas justes sur ${liste.length})`);
   console.log(bilan);
   return justes === liste.length;
 }
