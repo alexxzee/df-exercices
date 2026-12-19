@@ -46,9 +46,9 @@ Sortie de `npm run verifier` lancée sur ce code :
 > df-exercices-12-agent-seul@1.0.0 verifier
 > node ../outils/verifier-evolutions.js 12-agent-seul
 
-Évolution 1 : FAUX, src/devis/numero.js n'existe pas
-Évolution 2 : FAUX, src/devis/franco.js n'existe pas
-Évolution 3 : FAUX, src/utils/telephone.js n'existe pas
+Numéro de devis lisible : FAUX, absent de src/devis/numero.js, où le document des évolutions le place
+Reste à commander avant le port offert : FAUX, absent de src/devis/franco.js, où le document des évolutions le place
+Téléphone formaté : FAUX, absent de src/utils/telephone.js, où le document des évolutions le place
 
 Recette : 0 évolution(s) justes sur 3 ; à reprendre : 1, 2, 3.
 ```
