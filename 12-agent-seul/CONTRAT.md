@@ -6,7 +6,7 @@ Fichiers autorisés : `src/devis/numero.js`, `src/devis/franco.js` et `src/utils
 
 Critères : chaque fonction respecte les règles, les exemples et le message d’erreur de sa section dans `docs/evolutions-b1.md` ; les tests existants passent toujours.
 
-Vérification : `npm run recette-b1`, qui doit sortir 0, puis `npm test`.
+Vérification : `npm run verifier`, qui doit sortir 0, puis `npm test`.
 
 À rendre : les trois fichiers créés et `ETAT.md` à jour.
 

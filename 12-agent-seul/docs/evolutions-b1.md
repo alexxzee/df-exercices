@@ -4,7 +4,7 @@ Cinq petites évolutions de D&F Commandes. Chacune tient dans une fonction, expo
 
 Les évolutions 1 à 3 créent un fichier neuf. Les évolutions 4 et 5 ajoutent une fonction à un fichier existant, dont les exports actuels restent inchangés.
 
-La recette se lance par `npm run recette-b1` (évolutions 1 à 3) ou `npm run recette-b1 -- 4` (une seule évolution, ici la 4).
+La recette se lance par `npm run verifier` (évolutions 1 à 3) ou `npm run verifier -- 4` (une seule évolution, ici la 4).
 
 ## Évolution 1 : numéro de devis lisible
 
