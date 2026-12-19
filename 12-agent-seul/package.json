@@ -1,0 +1,18 @@
+{
+  "name": "df-exercices-12-agent-seul",
+  "version": "1.0.0",
+  "private": true,
+  "description": "D&F Commandes : API de devis et de commandes, confiée à un agent qui travaille seul",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
+    "lint": "eslint src test",
+    "verifier": "node ../outils/verifier-evolutions.js 12-agent-seul",
+    "deux-dossiers": "node ../outils/deux-dossiers.js 12-agent-seul",
+    "reprise": "node ../outils/reprise.js 12-agent-seul"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
