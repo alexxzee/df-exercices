@@ -1,0 +1,16 @@
+{
+  "name": "df-exercices-13-mesurer-filtrer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "D&F Commandes : API de devis et de commandes, pour mesurer ce que l'agent lit avec et sans filtre de sortie",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
+    "lint": "eslint src test",
+    "reprise": "node ../outils/plugins-jetons.js 13-mesurer-filtrer"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
