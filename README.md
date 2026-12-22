@@ -31,6 +31,7 @@ Dans le terminal du sous-dossier (les commandes disponibles dépendent de l’ex
 | `npm run verifier` (dans `12-agent-seul/`) | lance les évolutions de `docs/evolutions-b1.md` sur des cas écrits par la formation et dit lesquelles sont justes ; `npm run verifier -- 4` pour une seule évolution |
 | `npm run deux-dossiers` (dans `12-agent-seul/`) | pose un second dossier de travail, `.dossier-b/`, pour faire travailler un second agent en même temps ; `npm run deux-dossiers -- retirer` le retire |
 | `npm run recevoir` (dans `06-integrer/`) | pose dans le projet la modification d’un collègue, à relire comme une pull request |
+| `npm run reprise` (dans `13-mesurer-filtrer/`) | remet le point de départ de l’atelier (le calcul avec son test rouge), pour rejouer la même tâche ; une copie des fichiers remis est gardée dans `.sauvegardes/` |
 | `npm run reprise -- <partie>` | pose l’état prêt d’une partie si vous avez pris du retard (une copie de votre travail est gardée dans `.sauvegardes/`) |
 
 ## Contenu
@@ -47,5 +48,6 @@ Dans le terminal du sous-dossier (les commandes disponibles dépendent de l’ex
 | `08-equipe/` | découper un agent qui charge tout en agent, skill et documentation, puis confier une page à une équipe d’agents et la juger par une commande |
 | `11-relais/` | étude de cas bonus, démonstration conduite par le formateur : rien à lancer |
 | `12-agent-seul/` | chapitre bonus : confier des évolutions à un agent qui travaille seul, sous un contrat et un journal d’état, puis à deux agents dans deux dossiers |
+| `13-mesurer-filtrer/` | chapitre bonus : faire réparer le même test deux fois, sans puis avec un filtre de sortie (RTK), et mesurer ce que l’agent a lu |
 | `intersession/` | travail du soir du premier jour : figer les frais de port avec le skill, les découper avec l’agent refacto, lister les écarts avec la règle dans `QUESTIONS.md` |
 | `outils/` | outillage partagé par les exercices : ne pas modifier |
