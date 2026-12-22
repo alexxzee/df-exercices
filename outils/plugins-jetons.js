@@ -33,8 +33,11 @@ const dossierExercice = path.join(racine, exercice);
 function retirerSkill() {
   for (const dossier of DOSSIERS_SKILL) {
     fs.rmSync(path.join(dossierExercice, dossier), { recursive: true, force: true });
-    const parent = path.dirname(path.join(dossierExercice, dossier));
-    if (fs.existsSync(parent) && fs.readdirSync(parent).length === 0) fs.rmdirSync(parent);
+    // Supprime aussi skills/ puis .claude/ ou .agents/ s'ils restent vides.
+    for (let parent = path.dirname(dossier); parent !== '.'; parent = path.dirname(parent)) {
+      const chemin = path.join(dossierExercice, parent);
+      if (fs.existsSync(chemin) && fs.readdirSync(chemin).length === 0) fs.rmdirSync(chemin);
+    }
   }
 }
 
