@@ -106,5 +106,5 @@ if (exercice === '14-plus-petit-changement') {
   }
   console.log('Vérifiez : npm run verifier (l\'évolution n\'est pas encore faite).');
 } else {
-  console.log('Vérifiez : npm run test (un test de remise doit échouer).');
+  console.log('Vérifiez : npm run test (des tests de remise doivent échouer).');
 }
