@@ -1,0 +1,19 @@
+{
+  "name": "df-exercices-14-plus-petit-changement",
+  "version": "1.0.0",
+  "private": true,
+  "description": "D&F Commandes : API de devis et de commandes, pour comparer la même évolution faite sans puis avec un skill du plus petit changement",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
+    "lint": "eslint src test",
+    "verifier": "node ../outils/verifier-sans-port.js",
+    "reprise": "node ../outils/plugins-jetons.js 14-plus-petit-changement",
+    "skill": "node ../outils/plugins-jetons.js 14-plus-petit-changement skill",
+    "retirer-skill": "node ../outils/plugins-jetons.js 14-plus-petit-changement retirer-skill"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
